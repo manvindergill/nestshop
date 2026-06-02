@@ -154,10 +154,12 @@ function CartPage() {
             </div>
 
             {/* Checkout */}
-            <button className="w-full bg-black hover:bg-zinc-800 text-white py-5 rounded-2xl mt-10 text-xl font-semibold transition duration-300">
+                <Link to="/checkout">
+                   <button className="w-full bg-black hover:bg-zinc-800 text-white py-5 rounded-2xl mt-10 text-xl font-semibold transition duration-300">
               Proceed To Checkout
             </button>
 
+                </Link>
             {/* Continue Shopping */}
             <Link to="/shop">
               <button className="w-full border border-black hover:bg-black hover:text-white py-5 rounded-2xl mt-4 text-xl font-semibold transition duration-300">

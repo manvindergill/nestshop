@@ -9,6 +9,7 @@ import NewArrivals from "./pages/NewArrivals";
 import NotFound from "./pages/NotFound";
 import DynamicPage from "./pages/DynamicPage";
 import CartItem from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 
 function App() {
   const router = createBrowserRouter([
@@ -51,6 +52,10 @@ function App() {
         {
           path:"/cart",
           element:<CartItem/>
+        },
+        {
+          path:"/checkout",
+          element:<Checkout/>
         }
       ],
     },

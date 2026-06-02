@@ -1,11 +1,13 @@
 import { Menu, Search, ShoppingCart, User, Heart } from "lucide-react";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { StoreContext } from "../context/Context";
 
 export default function Header() {
   const location = useLocation();
-  const {cart} = useContext(StoreContext)
+  const { cart } = useContext(StoreContext);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const pages = [
     {
       title: "home",
@@ -31,9 +33,6 @@ export default function Header() {
       title: "shop",
       path: "/shop",
     },
-    {
-      path: "*",
-    },
   ];
 
   return (
@@ -43,7 +42,10 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Left */}
           <div className="flex items-center gap-3">
-            <button className="lg:hidden">
+            <button
+              className="lg:hidden"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
               <Menu size={26} />
             </button>
 
@@ -75,8 +77,7 @@ export default function Header() {
               </span>
             </button>
 
-            {/* Cart---------------------------------------------------------------------- */}
-
+            {/* Cart */}
             <Link to="/cart">
               <button className="relative hover:text-blue-600 transition">
                 <ShoppingCart size={24} />
@@ -94,15 +95,42 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Bottom Nav */}
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <nav className="lg:hidden border-t py-4">
+            <div className="flex flex-col gap-3">
+              {pages.map((data, index) => {
+                const active = location.pathname === data.path;
+
+                return (
+                  <Link
+                    key={index}
+                    to={data.path}
+                    onClick={() => setMenuOpen(false)}
+                    className={`capitalize px-3 py-2 rounded-md transition ${
+                      active ? "bg-green-700 text-white" : "hover:bg-gray-100"
+                    }`}
+                  >
+                    {data.title}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        )}
+
+        {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center justify-center gap-10 py-4 text-sm font-medium">
           {pages.map((data, index) => {
-            const active = location.pathname == data.path;
+            const active = location.pathname === data.path;
+
             return (
               <Link
                 key={index}
                 to={data.path}
-                className={`${active ? "bg-green-700 text-white p-2 rounded-2xl" : ""}`}
+                className={`capitalize ${
+                  active ? "bg-green-700 text-white p-2 rounded-2xl" : ""
+                }`}
               >
                 {data.title}
               </Link>
